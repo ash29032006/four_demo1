@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOUR — Rare by Design</title>
+  <meta name="description" content="FOUR is a lifestyle universe — where cuisine, culture, design, fashion, music, and community come together as one experience. Nothing is mass created. Everything is intentional.">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body class="loading">
+  <!-- ━━ GLOBAL WEBGL CANVAS & OVERLAYS ━━ -->
+  <div id="webgl-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;">
+    <canvas id="global-webgl" style="width: 100%; height: 100%;"></canvas>
+    
+    <!-- DOM Overlays animated by global-webgl.js -->
+    <div id="overlay-title" style="position: absolute; top: 40px; left: 40px; font-family: var(--font-primary); font-weight: 500; font-size: 11px; letter-spacing: 0.4em; color: #B8AD9A; opacity: 0; text-transform: uppercase;">FOUR CAFE</div>
+    <div id="overlay-manifesto" style="position: absolute; top: 75%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-secondary); font-style: italic; font-size: 3vw; color: #FAF8F5; opacity: 0; text-align: center; white-space: nowrap;">one cup. four elements.</div>
+    <div id="overlay-pour" style="position: absolute; top: 75%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-primary); font-weight: 300; font-size: 13px; letter-spacing: 0.1em; color: #B8AD9A; opacity: 0; text-align: center; white-space: nowrap;">the world's most unnecessarily considered cup of coffee.</div>
+    
+    <!-- Premium Vibe HUDs -->
+    <div id="hud-hero" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;">
+      <div style="position: absolute; top: 30%; left: 15%; font-family: var(--font-primary); font-size: 10px; letter-spacing: 0.2em; color: #B8AD9A; border-bottom: 1px solid rgba(184, 173, 154, 0.3); padding-bottom: 4px;">GLAZE: MATTE STONEWARE</div>
+      <div style="position: absolute; top: 60%; right: 15%; font-family: var(--font-primary); font-size: 10px; letter-spacing: 0.2em; color: #B8AD9A; border-bottom: 1px solid rgba(184, 173, 154, 0.3); padding-bottom: 4px; text-align: right;">DIAMETER: 8.5CM</div>
+      <div style="position: absolute; top: 80%; left: 20%; font-family: var(--font-primary); font-size: 10px; letter-spacing: 0.2em; color: #B8AD9A; border-bottom: 1px solid rgba(184, 173, 154, 0.3); padding-bottom: 4px;">WALL THICKNESS: 4.2MM</div>
+    </div>
+
+    <div id="hud-pour" style="position: absolute; top: 50%; right: 15%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 24px; opacity: 0; align-items: flex-end; text-align: right;">
+      <div id="hud-pour-1" style="font-family: var(--font-primary); font-size: 11px; letter-spacing: 0.2em; color: #FAF8F5; opacity: 0; transform: translateY(10px);">EXTRACTION<br><span style="color: #c47830; font-size: 14px;">24.5s</span></div>
+      <div id="hud-pour-2" style="font-family: var(--font-primary); font-size: 11px; letter-spacing: 0.2em; color: #FAF8F5; opacity: 0; transform: translateY(10px);">YIELD<br><span style="color: #c47830; font-size: 14px;">40.0g</span></div>
+      <div id="hud-pour-3" style="font-family: var(--font-primary); font-size: 11px; letter-spacing: 0.2em; color: #FAF8F5; opacity: 0; transform: translateY(10px);">TEMP<br><span style="color: #c47830; font-size: 14px;">93.5°C</span></div>
+    </div>
+  </div>
+  
+  <div id="dom-content" style="position: relative; z-index: 10;">
+    <!-- ━━ CURSOR ━━ -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ━━ PRELOADER ━━ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo-group">
+      <!-- "FOUR" wordmark — fades in at 1300ms -->
+      <span class="preloader__wordmark" id="preloader-four">FOUR</span>
+      <!-- ≡ Three horizontal rules — draw in sequentially at 300/700/1000ms -->
+      <div class="preloader__rules">
+        <span class="preloader__rule" id="preloader-rule-1"></span>
+        <span class="preloader__rule" id="preloader-rule-2"></span>
+        <span class="preloader__rule" id="preloader-rule-3"></span>
+      </div>
+      <!-- "CAFE" subtitle — fades in at 1700ms -->
+      <span class="preloader__cafe" id="preloader-cafe">CAFE</span>
+    </div>
+  </div>
+
+  <!-- ━━ NAVIGATION ━━ -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav__logo" id="nav-logo">FOUR</a>
+    <div class="nav__links" id="nav-links">
+      <a href="#menu" class="nav__link">MENU</a>
+      <a href="#visit" class="nav__link">VISIT</a>
+      <a href="#members" class="nav__link">MEMBERS</a>
+    </div>
+    <button class="nav__menu-btn" id="nav-menu-btn" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ━━ TICKER ━━ -->
+  <div class="ticker" id="ticker">
+    <div class="ticker__track">
+      <span class="ticker__item">Rare by Design</span>
+      <span class="ticker__item">Nothing is Mass Created</span>
+      <span class="ticker__item">A World, Not a Venue</span>
+      <span class="ticker__item">Cuisine · Culture · Design</span>
+      <span class="ticker__item">Members Only Experiences</span>
+      <span class="ticker__item">Limited Drops</span>
+      <span class="ticker__item">Rare by Design</span>
+      <span class="ticker__item">Nothing is Mass Created</span>
+      <span class="ticker__item">A World, Not a Venue</span>
+      <span class="ticker__item">Cuisine · Culture · Design</span>
+      <span class="ticker__item">Members Only Experiences</span>
+      <span class="ticker__item">Limited Drops</span>
+    </div>
+  </div>
+
+  <!-- ━━ 1. HERO ━━ -->
+  <section class="hero" id="hero">
+    <div class="hero__pin">
+      
+      <!-- DOM Overlays -->
+      <div class="hero__overlay-top-left" id="hero-overlay-top-left">FOUR CAFE</div>
+      <div class="hero__overlay-bottom-center" id="hero-overlay-bottom-center">SCROLL TO EXPERIENCE</div>
+      
+      <!-- Text sequences (faded in via GSAP) -->
+      <div class="hero__text-sequence">
+        <div class="hero__text-element hero__text-one" id="hero-text-one">one cup.</div>
+        <div class="hero__text-element hero__text-four" id="hero-text-four">four elements.</div>
+        <div class="hero__text-element hero__text-self-aware" id="hero-text-self-aware">the world's most unnecessarily considered cup of coffee.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ━━ 2. MANIFESTO ━━ -->
+  <section class="manifesto section--dark" id="manifesto">
+    <div class="manifesto__pin" id="manifesto-pin">
+      <div class="manifesto__flash" id="manifesto-flash"></div>
+      
+      <!-- Line 1 -->
+      <div class="manifesto__line manifesto__line-1" id="m-line-1">EST. — NOT A CAFÉ.</div>
+      
+      <!-- Line 2 -->
+      <div class="manifesto__line manifesto__line-2" id="m-line-2">
+        <div class="manifesto__split-wrap"><span class="m-char">a</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">&nbsp;</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">w</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">o</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">r</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">l</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">d</span></div>
+        <div class="manifesto__split-wrap"><span class="m-char">.</span></div>
+      </div>
+      
+      <!-- Line 3 -->
+      <div class="manifesto__line manifesto__line-3" id="m-line-3">
+        <span class="m-word">cuisine.</span>
+        <span class="m-word">culture.</span>
+        <span class="m-word">design.</span>
+        <span class="m-word">fashion.</span>
+        <span class="m-word">music.</span>
+        <span class="m-word">community.</span>
+      </div>
+      
+      <!-- Line 4 -->
+      <div class="manifesto__line manifesto__line-4" id="m-line-4">
+        <div class="manifesto__line-4-text">nothing is mass created.</div>
+        <div class="manifesto__line-4-rule" id="m-line-4-rule"></div>
+      </div>
+      
+      <!-- Line 5 -->
+      <div class="manifesto__line manifesto__line-5" id="m-line-5">
+        <div class="m-col">[intimate + quiet]</div>
+        <div class="m-col">[cinematic + energetic]</div>
+        <div class="m-col">[hidden + members only]</div>
+      </div>
+      
+      <!-- Line 6 -->
+      <div class="manifesto__line manifesto__line-6" id="m-line-6">everything is intentional.</div>
+      
+      <!-- Line 7 -->
+      <div class="manifesto__line manifesto__line-7" id="m-line-7">
+        <div class="m-line-7-top">you've been reading about a coffee shop.</div>
+        <div class="m-line-7-bottom">a very serious one.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ━━ 3. THE POUR ━━ -->
+  <section class="pour section section--charcoal" id="pour">
+    <div class="pour__content">
+      <span class="pour__label text-caps-wide reveal" style="color: var(--four-tan);">✦ The Ritual</span>
+      <h2 class="pour__title reveal">The Pour</h2>
+      <p class="pour__text reveal">
+        Every cup at FOUR is a ritual. Single-origin beans, roasted in small batches,
+        prepared with precision that borders on obsession. This is not coffee.
+        This is ceremony.
+      </p>
+      <p class="pour__text reveal" style="opacity: 0.5; font-size: var(--fs-13);">
+        We source from three private estates. Each bean is traceable.
+        Each pour is intentional. Nothing is rushed.
+      </p>
+    </div>
+  </section>
+
+  <!-- ━━ 4. ROOMS ━━ -->
+  <section class="rooms" id="rooms">
+    <div class="rooms__pin" id="rooms-pin">
+      <div class="rooms__track" id="rooms-track">
+        
+        <!-- Panel 1 -->
+        <div class="room-panel">
+          <img src="assets/images/room-social.png" alt="The Main Floor" class="room-panel__bg">
+          <div class="room-panel__overlay"></div>
+          <div class="room-panel__content">
+            <div class="room-panel__meta">
+              <span class="room-panel__number">01 / 05</span>
+              <span class="room-panel__name">THE MAIN FLOOR</span>
+            </div>
+            <h3 class="room-panel__desc">Open. Observed. Alive.</h3>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="room-panel">
+          <img src="assets/images/room-intimate.png" alt="The Quiet Room" class="room-panel__bg">
+          <div class="room-panel__overlay"></div>
+          <div class="room-panel__content">
+            <div class="room-panel__meta">
+              <span class="room-panel__number">02 / 05</span>
+              <span class="room-panel__name">THE QUIET ROOM</span>
+            </div>
+            <h3 class="room-panel__desc">You do not need to explain yourself here.</h3>
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="room-panel">
+          <img src="assets/images/room-cinematic.png" alt="The Cinematic" class="room-panel__bg">
+          <div class="room-panel__overlay"></div>
+          <div class="room-panel__content">
+            <div class="room-panel__meta">
+              <span class="room-panel__number">03 / 05</span>
+              <span class="room-panel__name">THE CINEMATIC</span>
+            </div>
+            <h3 class="room-panel__desc">Energy you can feel before you sit down.</h3>
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
+        <div class="room-panel">
+          <img src="assets/images/room-hidden.png" alt="The Private Table" class="room-panel__bg">
+          <div class="room-panel__overlay"></div>
+          <div class="room-panel__content">
+            <div class="room-panel__meta">
+              <span class="room-panel__number">04 / 05</span>
+              <span class="room-panel__name">THE PRIVATE TABLE</span>
+              <span class="room-panel__badge">MEMBERS</span>
+            </div>
+            <h3 class="room-panel__desc">By reservation. Or introduction.</h3>
+          </div>
+        </div>
+
+        <!-- Panel 5 -->
+        <div class="room-panel">
+          <img src="assets/images/room-social.png" alt="After Hours" class="room-panel__bg">
+          <div class="room-panel__overlay"></div>
+          <div class="room-panel__content">
+            <div class="room-panel__meta">
+              <span class="room-panel__number">05 / 05</span>
+              <span class="room-panel__name">AFTER HOURS</span>
+            </div>
+            <h3 class="room-panel__desc">What happens here stays in the members' app.</h3>
+          </div>
+        </div>
+
+      </div>
+      
+      <!-- Side progress bar -->
+      <div class="rooms__progress-bar">
+        <div class="rooms__progress-fill" id="rooms-progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ━━ 5. CUISINE ━━ -->
+  <section class="cuisine" id="cuisine">
+    
+    <!-- Opening Statement -->
+    <div class="cuisine__opening">
+      <div class="c-open-1" id="c-open-1">cuisine is not food here.</div>
+      <div class="cuisine__rule" id="c-open-rule"></div>
+      <div class="c-open-2" id="c-open-2">it is storytelling.</div>
+    </div>
+
+    <!-- Editorial Grid -->
+    <div class="cuisine__grid">
+      <!-- Col 1 -->
+      <div class="cuisine__col-1" id="c-col-1">
+        <div class="cuisine__img-wrap">
+          <img src="assets/images/cuisine-plating.png" alt="Plated dish" class="cuisine__img" loading="lazy">
+        </div>
+        <div class="cuisine__caption">Spring Menu · Chapter IV</div>
+      </div>
+      
+      <!-- Col 2 -->
+      <div class="cuisine__col-2" id="c-col-2">
+        <div class="cuisine__overline">FROM THE KITCHEN</div>
+        <div class="cuisine__body">
+          Each dish begins with a question, not a recipe. The answer changes with the season.
+        </div>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="cuisine__col-3" id="c-col-3">
+        <div class="cuisine__img-wrap">
+          <img src="assets/images/cuisine-coffee.png" alt="Coffee ritual" class="cuisine__img" loading="lazy">
+        </div>
+        <div class="cuisine__caption">The Ritual · Daily</div>
+      </div>
+    </div>
+
+    <!-- Menu Teaser -->
+    <div class="cuisine__teaser">
+      <div class="c-teaser-1" id="c-teaser-1">we change the menu when the seasons do.</div>
+      <div class="c-teaser-2" id="c-teaser-2">and sometimes when we just feel like it.</div>
+      <a href="#menu" class="c-teaser-cta" id="c-teaser-cta">VIEW CURRENT MENU →</a>
+    </div>
+
+  </section>
+
+  <!-- ━━ 6. LIMITED DROPS ━━ -->
+  <section class="drops" id="drops">
+    
+    <!-- Infinite Ticker -->
+    <div class="drops__ticker-wrap">
+      <div class="drops__ticker">
+        <span>LIMITED · ONE TIME · NOT RESTOCKED · INTENTIONAL · </span>
+        <span>LIMITED · ONE TIME · NOT RESTOCKED · INTENTIONAL · </span>
+        <span>LIMITED · ONE TIME · NOT RESTOCKED · INTENTIONAL · </span>
+        <span>LIMITED · ONE TIME · NOT RESTOCKED · INTENTIONAL · </span>
+      </div>
+    </div>
+
+    <!-- Featured Drop (Two Column) -->
+    <div class="drops__featured">
+      <!-- WebGL Canvas for 3D Cup -->
+      <div class="drops__featured-left"></div>
+      
+      <!-- Fake Spec Sheet -->
+      <div class="drops__featured-right">
+        <div class="spec-sheet">
+          <div class="spec-sheet__header">FOUR CERAMIC MUG — ISSUE NO. 001</div>
+          <div class="spec-sheet__rule"></div>
+          <div class="spec-sheet__table">
+            <div class="spec-row">
+              <span class="spec-label">Capacity</span>
+              <span class="spec-val">240ml (precisely)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Material</span>
+              <span class="spec-val">Matte black stoneware</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Origin</span>
+              <span class="spec-val">Unnamed studio, intentionally</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Thermal rating</span>
+              <span class="spec-val">Holds heat longer than your attention span</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Dishwasher safe</span>
+              <span class="spec-val">Technically. We recommend you don't.</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Drop frequency</span>
+              <span class="spec-val">When it feels right</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">AI-powered</span>
+              <span class="spec-val">No. Thankfully.</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Pairing</span>
+              <span class="spec-val">The Four espresso. Obviously.</span>
+            </div>
+          </div>
+          <div class="spec-sheet__status">STATUS: [ <span class="status-green">AVAILABLE</span> ]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drop Grid -->
+    <div class="drops__grid">
+      <!-- Item 1 -->
+      <div class="d-card">
+        <img src="assets/images/drop-apparel.png" alt="Black Essentials" class="d-card__img" loading="lazy">
+        <div class="d-card__title">Black Essentials</div>
+        <div class="d-card__edition">EDITION 001 OF 050</div>
+        <div class="d-card__pill d-card__pill--avail">AVAILABLE</div>
+      </div>
+      <!-- Item 2 -->
+      <div class="d-card">
+        <img src="assets/images/drop-ceramic.png" alt="Wabi-Sabi Cup" class="d-card__img" loading="lazy">
+        <div class="d-card__title">Wabi-Sabi Cup</div>
+        <div class="d-card__edition">EDITION 001 OF 050</div>
+        <div class="d-card__pill d-card__pill--sold">SOLD</div>
+      </div>
+      <!-- Item 3 -->
+      <div class="d-card">
+        <img src="assets/images/drop-candle.png" alt="Night Scent No. 4" class="d-card__img" loading="lazy">
+        <div class="d-card__title">Night Scent No. 4</div>
+        <div class="d-card__edition">EDITION 001 OF 050</div>
+        <div class="d-card__pill d-card__pill--sold">SOLD</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="drops__cta-wrap">
+      <div class="d-cta-text" id="d-cta-1">drops are announced through the members' app.</div>
+      <div class="d-cta-text" id="d-cta-2">you should probably be on the list.</div>
+      <a href="#membership" class="d-cta-btn">JOIN THE LIST</a>
+    </div>
+
+  </section>
+
+  <!-- ━━ 7. MEMBERSHIP ━━ -->
+  <section class="membership section section--charcoal" id="membership">
+    <div class="membership__header">
+      <span class="text-caps-wide reveal" style="color: var(--four-tan);">✦ Join the World</span>
+      <h2 class="membership__title reveal">Membership</h2>
+      <p class="membership__subtitle reveal">
+        FOUR is not just a place people visit. It is a world people want to belong to. Three tiers. Each unlocks a different layer of the experience.
+      </p>
+    </div>
+    <div class="membership__tiers">
+      <!-- Tier 1 -->
+      <div class="tier-card reveal">
+        <div class="tier-card__badge">I</div>
+        <h3 class="tier-card__name">Observer</h3>
+        <span class="tier-card__price">$0 / year</span>
+        <div class="tier-card__features">
+          <span class="tier-card__feature">Early access to drops</span>
+          <span class="tier-card__feature">Newsletter & event invites</span>
+          <span class="tier-card__feature">Reservations at The Social</span>
+          <span class="tier-card__feature">Digital membership card</span>
+        </div>
+        <a href="#" class="tier-card__cta" id="cta-observer">Join Free</a>
+      </div>
+      <!-- Tier 2 -->
+      <div class="tier-card tier-card--featured reveal">
+        <div class="tier-card__badge">II</div>
+        <h3 class="tier-card__name">Insider</h3>
+        <span class="tier-card__price">$480 / year</span>
+        <div class="tier-card__features">
+          <span class="tier-card__feature">Everything in Observer</span>
+          <span class="tier-card__feature">Priority reservations all rooms</span>
+          <span class="tier-card__feature">Private tasting invitations</span>
+          <span class="tier-card__feature">Members-only merch drops</span>
+          <span class="tier-card__feature">Guest passes (2x / month)</span>
+        </div>
+        <a href="#" class="tier-card__cta" id="cta-insider">Apply Now</a>
+      </div>
+      <!-- Tier 3 -->
+      <div class="tier-card reveal">
+        <div class="tier-card__badge">III</div>
+        <h3 class="tier-card__name">Inner Circle</h3>
+        <span class="tier-card__price">By Invitation</span>
+        <div class="tier-card__features">
+          <span class="tier-card__feature">Everything in Insider</span>
+          <span class="tier-card__feature">Access to The Hidden</span>
+          <span class="tier-card__feature">Private chef experiences</span>
+          <span class="tier-card__feature">Exclusive collaborations</span>
+          <span class="tier-card__feature">Concierge & priority always</span>
+        </div>
+        <a href="#" class="tier-card__cta" id="cta-inner-circle">Request Invite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ━━ 8. LOCATION ━━ -->
+  <section class="location section section--light" id="location">
+    <div class="location__grid">
+      <div class="location__info reveal">
+        <div>
+          <span class="text-caps-wide" style="color: var(--four-tan);">✦ Find Us</span>
+          <h2 class="location__title" style="margin-top: var(--gap-lg);">The Space</h2>
+        </div>
+        <p class="location__address">
+          42 Rue de la Rare<br>
+          Le Marais, Paris 75004<br>
+          France
+        </p>
+        <div class="location__hours">
+          <span class="location__hours-title">Hours</span>
+          <div class="location__hours-row">
+            <span>Monday – Thursday</span>
+            <span>8:00 — 23:00</span>
+          </div>
+          <div class="location__hours-row">
+            <span>Friday – Saturday</span>
+            <span>8:00 — 02:00</span>
+          </div>
+          <div class="location__hours-row">
+            <span>Sunday</span>
+            <span>9:00 — 22:00</span>
+          </div>
+        </div>
+        <a href="#" class="location__cta" id="cta-reservation">Reserve a Table</a>
+      </div>
+      <div class="location__map reveal">
+        <div class="location__map-overlay"></div>
+        <div class="location__map-pin"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ━━ 9. FOOTER ━━ -->
+  <footer class="footer" id="footer">
+    <div class="footer__top f-anim">
+      <div class="footer__logo-group">
+        <span class="footer__logo">FOUR</span>
+        <span class="footer__logo-sub">CAFE</span>
+      </div>
+      <div class="footer__tagline">a world, not a venue.</div>
+    </div>
+    
+    <div class="footer__middle">
+      <div class="footer__col f-anim">
+        <h4 class="footer__col-title">VISIT</h4>
+        <div class="footer__address">
+          14 Rue de Bretagne<br>
+          Le Marais, Paris 75004<br>
+          France
+        </div>
+        <div class="footer__hours">
+          Mon–Fri 8:00 — 23:00<br>
+          Sat–Sun 9:00 — 02:00
+        </div>
+      </div>
+      <div class="footer__col f-anim">
+        <h4 class="footer__col-title">NAVIGATE</h4>
+        <div class="footer__links">
+          <a href="#cuisine" class="f-link">Menu</a>
+          <a href="#about" class="f-link">About</a>
+          <a href="#membership" class="f-link">Membership</a>
+          <a href="#drops" class="f-link">Drops</a>
+          <a href="#contact" class="f-link">Contact</a>
+        </div>
+      </div>
+      <div class="footer__col f-anim">
+        <h4 class="footer__col-title">CONNECT</h4>
+        <div class="footer__links">
+          <a href="#" class="f-link">Instagram</a>
+          <a href="#" class="f-link">Members App</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom f-anim">
+      <span class="footer__copyright">© FOUR CAFE</span>
+      <span class="footer__final-brand f-anim-final">nothing is mass created.</span>
+    </div>
+  </footer>
+  </div> <!-- END #dom-content -->
+
+  <!-- ━━ SCRIPTS ━━ -->
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <script src="js/cursor.js"></script>
+  <script src="js/preloader.js"></script>
+  <script src="js/nav.js"></script>
+  
+  <!-- Unified Global WebGL Controller -->
+  <script src="js/global-webgl.js"></script>
+  
+  <!-- UI Animations -->
+  <script src="js/animations.js"></script>
+</body>
+</html>

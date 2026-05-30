@@ -1,0 +1,302 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOUR CAFE — BASE STYLES & RESET
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── MODERN RESET ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-16);
+  line-height: var(--lh-body);
+  color: var(--color-text-on-dark);
+  background-color: var(--color-bg-dark);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body.loading {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: none;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--fw-regular);
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 50%;
+  border: 1.5px solid var(--four-tan);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: width var(--dur-fast) ease,
+              height var(--dur-fast) ease,
+              background-color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease;
+  mix-blend-mode: difference;
+}
+
+.cursor.hover {
+  width: var(--cursor-size-hover);
+  height: var(--cursor-size-hover);
+  background-color: rgba(184, 173, 154, 0.15);
+  border-color: var(--four-offwhite);
+}
+
+/* Hide cursor on touch */
+@media (hover: none) and (pointer: coarse) {
+  .cursor { display: none; }
+  body, a, button { cursor: auto; }
+}
+
+/* ── PRELOADER ── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  background-color: #0A0A0A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader__logo-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.preloader__wordmark {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-medium);
+  font-size: 32px;
+  letter-spacing: 0.3em;
+  color: #FAF8F5;
+  text-transform: uppercase;
+  opacity: 0;
+  margin-bottom: 16px;
+}
+
+.preloader__rules {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.preloader__rule {
+  width: 120px;
+  height: 1px;
+  background-color: #B8AD9A;
+  clip-path: inset(0 100% 0 0);
+}
+
+.preloader__cafe {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-regular);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  color: #B8AD9A;
+  text-transform: uppercase;
+  opacity: 0;
+  margin-top: 14px;
+}
+
+/* ── TYPOGRAPHY UTILITIES ── */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-display);
+}
+
+.text-display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-display);
+}
+
+.text-caps {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.text-caps-wide {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-caps-wide);
+  text-transform: uppercase;
+}
+
+.text-editorial {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-16);
+  line-height: var(--lh-editorial);
+}
+
+.text-body {
+  font-family: var(--font-primary);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-15);
+  line-height: var(--lh-body);
+}
+
+/* ── BRAND GEOMETRY ── */
+.brand-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.brand-rules__line {
+  width: 40px;
+  height: 1px;
+  background-color: var(--four-tan);
+  clip-path: inset(0 100% 0 0);
+}
+
+.brand-rules__line.revealed {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path var(--dur-line-reveal) var(--ease-default);
+}
+
+.brand-star {
+  display: inline-block;
+  color: var(--four-tan);
+  font-size: var(--fs-20);
+  line-height: 1;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--four-tan);
+  vertical-align: middle;
+}
+
+/* ── SECTION BASE ── */
+.section {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  overflow: hidden;
+}
+
+.section--dark {
+  background-color: var(--four-black);
+  color: var(--four-offwhite);
+}
+
+.section--light {
+  background-color: var(--four-cream);
+  color: var(--four-black);
+}
+
+.section--charcoal {
+  background-color: var(--four-charcoal);
+  color: var(--four-offwhite);
+}
+
+/* ── REVEAL ANIMATIONS (initial states) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal--line {
+  clip-path: inset(0 100% 0 0);
+}
+
+.reveal--scale {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ── SELECTION ── */
+::selection {
+  background-color: var(--four-tan);
+  color: var(--four-black);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--four-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--four-tan);
+  border-radius: 3px;
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal--line {
+    clip-path: none;
+  }
+  .reveal--scale {
+    opacity: 1;
+    transform: none;
+  }
+  .preloader {
+    display: none !important;
+  }
+}

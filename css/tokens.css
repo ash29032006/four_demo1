@@ -1,0 +1,92 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOUR CAFE — DESIGN SYSTEM TOKENS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  /* ── COLOR TOKENS ── */
+  --four-black:     #080808;
+  --four-charcoal:  #161616;
+  --four-tan:       #D4A373; /* Richer golden/orange hue */
+  --four-cream:     #EAE6DF;
+  --four-offwhite:  #F8F5F0;
+  --four-gold:      #B38B59; /* Deeper gold accent */
+
+  /* Semantic aliases */
+  --color-bg-dark:      var(--four-black);
+  --color-bg-dark-alt:  var(--four-charcoal);
+  --color-bg-light:     var(--four-cream);
+  --color-bg-light-alt: var(--four-offwhite);
+  --color-accent:       var(--four-tan);
+  --color-text-on-dark:  var(--four-offwhite);
+  --color-text-on-light: var(--four-black);
+
+  /* ── TYPOGRAPHY ── */
+  --font-primary:  'Montserrat', sans-serif;
+  --font-display:  'DM Serif Display', serif;
+
+  /* Weights */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+
+  /* Scale (px) */
+  --fs-10: 0.625rem;   /* 10px */
+  --fs-12: 0.75rem;    /* 12px */
+  --fs-13: 0.8125rem;  /* 13px */
+  --fs-15: 0.9375rem;  /* 15px */
+  --fs-16: 1rem;       /* 16px */
+  --fs-20: 1.25rem;    /* 20px */
+  --fs-24: 1.5rem;     /* 24px */
+  --fs-32: 2rem;       /* 32px */
+  --fs-40: 2.5rem;     /* 40px */
+  --fs-48: 3rem;       /* 48px */
+  --fs-64: 4rem;       /* 64px */
+
+  /* Fluid display sizes */
+  --fs-display:    clamp(3rem, 7vw, 8rem);
+  --fs-display-xl: clamp(4rem, 12vw, 14rem);
+
+  /* Letter spacing */
+  --ls-body:      0;
+  --ls-caps:      0.3em;
+  --ls-caps-wide: 0.5em;
+  --ls-logo:      0.2em;
+
+  /* Line height */
+  --lh-display:   1.1;
+  --lh-editorial: 1.4;
+  --lh-body:      1.7;
+
+  /* ── SPACING ── */
+  --section-pad-y:       120px;
+  --section-pad-y-mobile: 80px;
+  --section-pad-x:        clamp(24px, 5vw, 80px);
+  --gap-sm:   8px;
+  --gap-md:   16px;
+  --gap-lg:   32px;
+  --gap-xl:   48px;
+  --gap-2xl:  64px;
+  --gap-3xl:  96px;
+
+  /* ── ANIMATION ── */
+  --ease-default:   cubic-bezier(0.33, 1, 0.68, 1); /* power3.out approx */
+  --ease-smooth:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur-fast:       150ms;
+  --dur-default:    800ms;
+  --dur-slow:       1200ms;
+  --dur-line-reveal: 700ms;
+  --stagger:        100ms;
+
+  /* ── CURSOR ── */
+  --cursor-size:       12px;
+  --cursor-size-hover: 40px;
+
+  /* ── Z-INDEX ── */
+  --z-preloader: 9999;
+  --z-cursor:    9998;
+  --z-nav:       1000;
+  --z-hero:      1;
+  --z-webgl:     0;
+}
